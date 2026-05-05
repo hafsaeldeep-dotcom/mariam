@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>عيد ميلاد Mariam سعيد</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fbe9f0 0%, #ffd9e5 100%);
+      font-family: 'Segoe UI', 'Tahoma', 'Cairo', system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* بالونات متحركة */
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      font-size: 2.5rem;
+      animation: floatBalloon 8s ease-in forwards;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.1));
+    }
+
+    @keyframes floatBalloon {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    /* كرت المعايدة الرئيسي */
+    .birthday-card {
+      max-width: 550px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(2px);
+      border-radius: 68px 68px 80px 80px;
+      box-shadow: 0 25px 45px rgba(236, 72, 120, 0.25), 0 10px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      padding: 25px 28px 40px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      z-index: 10;
+      border: 1px solid rgba(255,245,250,0.9);
+    }
+
+    .birthday-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* صورة كيك + شموع */
+    .cake-section {
+      position: relative;
+      margin: 10px 0 20px;
+    }
+
+    .cake-emoji {
+      font-size: 5.6rem;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cake-emoji:active {
+      transform: scale(0.96);
+    }
+
+    /* اسم مريم بشكل مميز */
+    .name-glow {
+      font-size: 4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #D14B72, #FF8AAE, #B83B5E);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 8px rgba(255, 105, 145, 0.3);
+      letter-spacing: 2px;
+      margin: 15px 0 5px;
+    }
+
+    .greeting-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #B23C5C;
+      background: #FFE9F0;
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 60px;
+      margin-bottom: 18px;
+    }
+
+    .message-box {
+      background: #FFF5F8;
+      border-radius: 48px;
+      padding: 22px 20px;
+      margin: 20px 0;
+      border-right: 5px solid #F6A7C1;
+      box-shadow: inset 0 1px 3px #ffcddf, 0 8px 18px rgba(0,0,0,0.05);
+    }
+
+    .message-text {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: #4A2B36;
+      font-weight: 500;
+    }
+
+    .special-line {
+      font-family: monospace;
+      font-size: 1.1rem;
+      background: #FDDDE8;
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 30px;
+      margin-top: 12px;
+      color: #A13E5C;
+    }
+
+    /* العد التنازلي لليوم الخميس */
+    .countdown-area {
+      background: #FCEBF1;
+      border-radius: 55px;
+      padding: 12px 10px;
+      margin: 15px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .countdown-label {
+      font-weight: bold;
+      color: #B13E60;
+      background: #ffffffc9;
+      padding: 6px 15px;
+      border-radius: 33px;
+      font-size: 0.9rem;
+    }
+
+    .timer {
+      font-family: 'Courier New', monospace;
+      font-weight: 800;
+      font-size: 1.5rem;
+      background: #2D1B22;
+      color: #FFC2D6;
+      padding: 6px 18px;
+      border-radius: 48px;
+      letter-spacing: 2px;
+    }
+
+    /* زر الموسيقى والنبضات */
+    .surprise-btn {
+      background: linear-gradient(95deg, #F26B8A, #DD4B72);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 12px 28px;
+      border-radius: 43px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #942C47;
+      transition: 0.1s linear;
+      margin-top: 10px;
+      width: 80%;
+    }
+
+    .surprise-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #942C47;
+    }
+
+    .confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 0.75rem;
+      color: #C97A94;
+    }
+
+    @media (max-width: 480px) {
+      .birthday-card {
+        padding: 18px 18px 30px;
+      }
+      .name-glow {
+        font-size: 2.8rem;
+      }
+      .message-text {
+        font-size: 1rem;
+      }
+      .timer {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="birthday-card">
+  <div class="cake-section">
+    <div class="cake-emoji" id="cakeClick">🎂✨</div>
+  </div>
+  
+  <div class="name-glow">Mariam</div>
+  <div class="greeting-title">🎈 عيد ميلاد جميل 🎈</div>
+  
+  <div class="message-box">
+    <div class="message-text">
+      🌸 كل سنة و انتِ نور الحياة يا <strong>Mariam</strong> 🌸<br>
+      يوم ميلادك مش يوم عادي، ده يوم العالم بيحتفل فيه بوجودك الجميل.<br>
+      💖 أتمنى لكِ ضحكة دايمة، قلب مرتاح، وكل الأحلام تتحقق. 💖
+    </div>
+    <div class="special-line">
+      🕯️ يوم الخميس هيكون أسعد يوم في الأسبوع 🕯️
+    </div>
+  </div>
+  
+  <!-- عد تنازلي حتى يوم الخميس القادم -->
+  <div class="countdown-area">
+    <span class="countdown-label">⏳ باقي على عيد ميلادك الخميس:</span>
+    <span class="timer" id="countdownTimer">-- يوم -- ساعة</span>
+  </div>
+  
+  <button class="surprise-btn" id="surpriseBtn">🎁 إضغطي للمفاجأة 🎁</button>
+  <footer>❤️ من قلبٍ يحبكِ ❤️</footer>
+</div>
+
+<script>
+  (function() {
+    // ================== العد التنازلي لأقرب يوم خميس ==================
+    function getNextThursday() {
+      const now = new Date();
+      const currentDay = now.getDay();     // 0 = الأحد, 4 = الخميس
+      let daysUntilThursday = 4 - currentDay;
+      if (daysUntilThursday < 0) {
+        daysUntilThursday += 7;
+      }
+      if (daysUntilThursday === 0 && (now.getHours() > 0 || now.getMinutes() > 0)) {
+        // إذا كان اليوم خميساً ولكن الوقت تجاوز منتصف الليل، نذهب للخميس القادم بعد 7 أيام
+        daysUntilThursday = 7;
+      }
+      const nextThursday = new Date(now);
+      nextThursday.setDate(now.getDate() + daysUntilThursday);
+      nextThursday.setHours(0, 0, 0, 0);
+      return nextThursday;
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const target = getNextThursday();
+      const diff = target - now;
+      
+      if (diff <= 0) {
+        document.getElementById('countdownTimer').innerHTML = "🎉 اليوم هو خميس العيد! 🎉";
+        return;
+      }
+      
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (86400000)) / (3600000));
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      
+      document.getElementById('countdownTimer').innerHTML = `${days} يوم ${hours} ساعة ${minutes} دقيقة ${seconds} ثانية`;
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    
+    // ================== تأثيرات بالونات متحركة  ==================
+    function createBalloon() {
+      const balloonDiv = document.createElement('div');
+      balloonDiv.classList.add('balloon');
+      const balloons = ['🎈', '💖', '🎀', '✨', '🌸', '🎂', '💕', '🎉'];
+      const randomBalloon = balloons[Math.floor(Math.random() * balloons.length)];
+      balloonDiv.innerText = randomBalloon;
+      const size = Math.floor(Math.random() * 30 + 20); // 20px to 50px
+      balloonDiv.style.fontSize = size + 'px';
+      balloonDiv.style.left = Math.random() * 100 + '%';
+      balloonDiv.style.animationDuration = Math.random() * 5 + 6 + 's';
+      balloonDiv.style.opacity = Math.random() * 0.7 + 0.4;
+      document.body.appendChild(balloonDiv);
+      
+      setTimeout(() => {
+        balloonDiv.remove();
+      }, 8000);
+    }
+    
+    let balloonInterval = null;
+    
+    // نبدأ البالونات عند التفاعل أو بعد تحميل الصفحة بنشاط
+    function startBalloons() {
+      if (balloonInterval) clearInterval(balloonInterval);
+      balloonInterval = setInterval(() => {
+        createBalloon();
+      }, 700);
+      // بعد 15 ثانية نقلل الكثافة شوية
+      setTimeout(() => {
+        if (balloonInterval) {
+          clearInterval(balloonInterval);
+          balloonInterval = setInterval(() => {
+            createBalloon();
+          }, 1800);
+        }
+      }, 15000);
+    }
+    
+    // ==================  Confetti (مفرقعات ورقية) ==================
+    function shootConfetti() {
+      // كونفيتي خفيف
+      const canvas = document.createElement('canvas');
+      canvas.classList.add('confetti-canvas');
+      document.body.appendChild(canvas);
+      const myConfetti = new confettiCannon(canvas);
+      myConfetti.start(300);
+      setTimeout(() => {
+        canvas.remove();
+      }, 3000);
+    }
+    
+    // simple confetti library inline (خفيفة وسريعة)
+    function confettiCannon(canvasElem) {
+      const ctx = canvasElem.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let particles = [];
+      let animationId = null;
+      
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvasElem.width = width;
+        canvasElem.height = height;
+      }
+      window.addEventListener('resize', resize);
+      
+      function randomRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+      
+      function createParticle() {
+        return {
+          x: randomRange(0, width),
+          y: -10,
+          size: randomRange(4, 10),
+          color: `hsl(${randomRange(0, 360)}, 100%, 65%)`,
+          speedX: randomRange(-2.5, 2.5),
+          speedY: randomRange(3, 9),
+          rotation: randomRange(0, 360),
+          rotSpeed: randomRange(-8, 8)
+        };
+      }
+      
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+          ctx.restore();
+          
+          p.x += p.speedX;
+          p.y += p.speedY;
+          p.rotation += p.rotSpeed;
+          
+          if (p.y > height + 50 || p.x < -50 || p.x > width + 50) {
+            particles.splice(i,1);
+            i--;
+          }
+        }
+        if (particles.length === 0 && animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        } else {
+          animationId = requestAnimationFrame(draw);
+        }
+      }
+      
+      function start(partCount = 250) {
+        if (animationId) cancelAnimationFrame(animationId);
+        particles = [];
+        for (let i = 0; i < partCount; i++) {
+          particles.push(createParticle());
+        }
+        resize();
+        draw();
+      }
+      
+      return { start };
+    }
+    
+    // ================== المفاجأة (تأثيرات و رسالة من القلب) ==================
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const cakeClick = document.getElementById('cakeClick');
+    
+    function doSurprise() {
+      // 1. إطلاق كونفيتي
+      shootConfetti();
+      // 2. بالونات مكثفة
+      for(let i=0; i<12; i++) {
+        setTimeout(() => createBalloon(), i * 100);
+      }
+      startBalloons(); // يبدأ بالونات باستمرار طفيف
+      // 3. رسالة منبثقة جميلة (بدون alert مزعج لكن style)
+      const existingMsg = document.querySelector('.instant-message');
+      if(existingMsg) existingMsg.remove();
+      
+      const floatingMsg = document.createElement('div');
+      floatingMsg.innerText = '🎀 كل عام و انتِ حبيبة القلب يا Mariam, عقبال 100 سنة و انتِ تضحكي 🎀';
+      floatingMsg.style.position = 'fixed';
+      floatingMsg.style.bottom = '30%';
+      floatingMsg.style.left = '50%';
+      floatingMsg.style.transform = 'translateX(-50%)';
+      floatingMsg.style.backgroundColor = '#FADADD';
+      floatingMsg.style.color = '#9E2D4F';
+      floatingMsg.style.padding = '18px 24px';
+      floatingMsg.style.borderRadius = '60px';
+      floatingMsg.style.fontWeight = 'bold';
+      floatingMsg.style.fontSize = '1.2rem';
+      floatingMsg.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+      floatingMsg.style.zIndex = '1000';
+      floatingMsg.style.textAlign = 'center';
+      floatingMsg.style.border = '2px solid #FFB7C5';
+      floatingMsg.style.fontFamily = 'inherit';
+      floatingMsg.classList.add('instant-message');
+      document.body.appendChild(floatingMsg);
+      
+      setTimeout(() => {
+        if(floatingMsg) floatingMsg.remove();
+      }, 4200);
+    }
+    
+    surpriseBtn.addEventListener('click', doSurprise);
+    cakeClick.addEventListener('click', () => {
+      // عند الضغط على الكيكة أيضاً مفاجأة لطيفة
+      shootConfetti();
+      createBalloon();
+      setTimeout(() => createBalloon(), 150);
+      // تغيير نص الكيك بشكل عابر
+      cakeClick.style.transform = 'scale(0.95)';
+      setTimeout(() => cakeClick.style.transform = '', 200);
+    });
+    
+    // نبدأ أول مجموعة بالونات بشكل خفيف بعد ثانية من تحميل الصفحة (لطيف)
+    setTimeout(() => {
+      startBalloons();
+    }, 800);
+  })();
+</script>
+</body>
+</html>
